@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV AI عربي</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#f4f7fb;color:#182230}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:white;padding:28px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:30px} header p{margin:0;opacity:.92}
+.container{max-width:1050px;margin:28px auto;padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 28px rgba(20,40,80,.08)}
+h2{margin-top:0;font-size:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;font-weight:bold;display:block;margin:9px 0 5px}
+input,textarea{width:100%;padding:12px;border:1px solid #d7deea;border-radius:10px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:bold;cursor:pointer}
+.primary{background:#2563eb;color:#fff;width:100%;margin-top:16px}
+.primary:hover{background:#1d4ed8}
+.secondary{background:#e8eefb;color:#17315f;margin-top:12px}
+.cv{border:1px solid #e0e6ef;padding:25px;border-radius:12px;background:#fff;min-height:500px}
+.cv h3{font-size:26px;margin:0 0 4px;color:#172554}.role{color:#2563eb;font-weight:bold;margin-bottom:18px}
+.section{margin-top:18px}.section h4{border-bottom:2px solid #e8edf5;padding-bottom:6px;margin-bottom:8px;color:#172554}
+.muted{color:#65738a}.notice{font-size:12px;color:#64748b;margin-top:12px;line-height:1.7}
+footer{text-align:center;padding:25px;color:#718096;font-size:13px}
+@media(max-width:760px){.container{grid-template-columns:1fr}.grid{grid-template-columns:1fr}header h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CV AI عربي</h1>
+  <p>أنشئ سيرتك الذاتية الاحترافية خلال دقائق</p>
+</header>
+
+<main class="container">
+<section class="card">
+<h2>بياناتك</h2>
+<div class="grid">
+<div><label>الاسم الكامل</label><input id="name" placeholder="مثال: أحمد محمد"></div>
+<div><label>المهنة</label><input id="job" placeholder="مثال: معلم دهان"></div>
+</div>
+<label>رقم الهاتف</label><input id="phone" placeholder="+961 ...">
+<label>البريد الإلكتروني</label><input id="email" placeholder="name@example.com">
+<label>المدينة / الدولة</label><input id="location" placeholder="بيروت، لبنان">
+<label>الخبرة العملية</label><textarea id="experience" placeholder="اكتب خبرتك السابقة والوظائف التي عملت بها"></textarea>
+<label>التعليم</label><textarea id="education" placeholder="الشهادة أو الدراسة"></textarea>
+<label>المهارات</label><textarea id="skills" placeholder="مثال: التواصل، العمل الجماعي، استخدام الحاسوب"></textarea>
+<button class="primary" onclick="buildCV()">إنشاء سيرتي الذاتية</button>
+<button class="secondary" onclick="window.print()">طباعة / حفظ كـ PDF</button>
+<p class="notice">هذه نسخة تجريبية تعمل داخل المتصفح. ربطها بذكاء اصطناعي حقيقي وإضافة الحسابات والدفع يتم في المرحلة التالية.</p>
+</section>
+
+<section class="card">
+<h2>معاينة السيرة الذاتية</h2>
+<div class="cv" id="cv">
+  <p class="muted">املأ بياناتك ثم اضغط «إنشاء سيرتي الذاتية».</p>
+</div>
+</section>
+</main>
+
+<footer>CV AI عربي — النسخة التجريبية</footer>
+
+<script>
+function val(id){return document.getElementById(id).value.trim();}
+function escapeHTML(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+function buildCV(){
+ const name=val('name')||'الاسم الكامل';
+ const job=val('job')||'المسمى الوظيفي';
+ const phone=val('phone'), email=val('email'), loc=val('location');
+ const exp=val('experience')||'لم تتم إضافة الخبرة بعد.';
+ const edu=val('education')||'لم تتم إضافة المؤهلات التعليمية بعد.';
+ const skills=val('skills')||'لم تتم إضافة المهارات بعد.';
+ const contact=[phone,email,loc].filter(Boolean).map(escapeHTML).join(' • ');
+ document.getElementById('cv').innerHTML=`
+ <h3>${escapeHTML(name)}</h3>
+ <div class="role">${escapeHTML(job)}</div>
+ ${contact?`<div class="muted">${contact}</div>`:''}
+ <div class="section"><h4>الملخص المهني</h4>
+ <p>محترف في مجال ${escapeHTML(job)}، أمتلك خبرة ومهارات عملية وأسعى إلى تطوير قدراتي والمساهمة بفعالية في بيئة عمل احترافية.</p></div>
+ <div class="section"><h4>الخبرة العملية</h4><p>${escapeHTML(exp).replace(/\n/g,'<br>')}</p></div>
+ <div class="section"><h4>التعليم</h4><p>${escapeHTML(edu).replace(/\n/g,'<br>')}</p></div>
+ <div class="section"><h4>المهارات</h4><p>${escapeHTML(skills).replace(/\n/g,'<br>')}</p></div>`;
+}
+</script>
+</body>
+</html>
